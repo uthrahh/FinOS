@@ -1,4 +1,4 @@
-/* FiTrack — one consistent stroke icon set (24px grid, 1.6 stroke, round caps). No emoji in the UI. */
+/* FinOS — one consistent stroke icon set (24px grid, 1.6 stroke, round caps). No emoji in the UI. */
 'use strict';
 const ICONS = {
   dash: 'M4 4h7v7H4z M13 4h7v4h-7z M13 10.5h7V20h-7z M4 13h7v7H4z',

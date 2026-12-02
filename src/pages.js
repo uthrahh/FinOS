@@ -1,4 +1,4 @@
-/* FiTrack — extra pages: first-run welcome (3 short steps), mobile "More", and the 404 */
+/* FinOS — extra pages: first-run welcome (3 short steps), mobile "More", and the 404 */
 'use strict';
 let wStep = 1, wMethod = '50-30-20';
 
@@ -17,7 +17,7 @@ function vWelcome() {
 }
 function vMore() {
   const items = [['income', 'income', 'Income', 'Salary, variables and tax estimate'], ['savings', 'savings', 'Savings', 'Emergency fund, investments, loans, net worth'], ['forecast', 'forecast', 'Forecast', 'Your first paycheque to retirement'], ['rules', 'rules', 'Rulebook', 'Health check and calculators'], ['settings', 'settings', 'Settings', 'Assumptions, appearance and backups']];
-  return head('More', 'The rest of FiTrack.') + `<nav class="mlist" aria-label="More pages">${items.map(i => `<a href="#${i[0]}"><span class="gicon">${ic(i[1], 19)}</span><span class="m"><b>${i[2]}</b><small>${i[3]}</small></span>${ic('chevR', 18)}</a>`).join('')}</nav>`;
+  return head('More', 'The rest of FinOS.') + `<nav class="mlist" aria-label="More pages">${items.map(i => `<a href="#${i[0]}"><span class="gicon">${ic(i[1], 19)}</span><span class="m"><b>${i[2]}</b><small>${i[3]}</small></span>${ic('chevR', 18)}</a>`).join('')}</nav>`;
 }
 function vNotFound() {
   return `<div class="nf"><div class="code" aria-hidden="true">404</div><h1>That page doesn't exist</h1><p class="mut">The link may be old or mistyped. Your data is untouched.</p><div class="row" style="margin-top:20px"><a class="btn pri" href="#dash">Go to dashboard</a><button class="btn ghost" onclick="history.back()">Go back</button></div></div>`;

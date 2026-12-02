@@ -1,4 +1,4 @@
-/* FiTrack — core: state, persistence, UI primitives, charts */
+/* FinOS — core: state, persistence, UI primitives, charts */
 'use strict';
 const F = window.FE;
 const $ = (s, r = document) => r.querySelector(s);

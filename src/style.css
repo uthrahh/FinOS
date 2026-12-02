@@ -1,4 +1,4 @@
-/* FiTrack design system — one accent, true neutrals, no gradients, real light + dark (not inverted) */
+/* FinOS design system — one accent, true neutrals, no gradients, real light + dark (not inverted) */
 :root{
   --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:"Fraunces",Georgia,"Times New Roman",serif;
   --ease-out:cubic-bezier(.32,.72,0,1);--ease-in:cubic-bezier(.4,0,1,1);--ease-io:cubic-bezier(.65,0,.35,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);

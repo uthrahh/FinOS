@@ -1,4 +1,4 @@
-/* FiTrack — shell and main pages */
+/* FinOS — shell and main pages */
 'use strict';
 let incVer = null, fq = '', fcat = '', ftype = 'all', fcOv = { retireAge: null, extra: 0 }, routeArg = '', animateNext = false;
 /* [id, icon, label, group] — most important first (dashboard) and last (settings) */
@@ -25,7 +25,7 @@ function sidebar() {
   const items = NAV.map(n => { const g = n[3] !== last && n[3] ? `<div class="navgrp">${n[3]}</div>` : ''; if (n[3]) last = n[3]; return `${g}<a class="nl" href="#${n[0]}"${route === n[0] || (route === 'goal' && n[0] === 'goals') ? ' aria-current="page"' : ''}>${ic(n[1], 19)}${n[2]}</a>`; });
   // Settings sits at the bottom, away from the daily-use items
   const main = items.slice(0, NAV.length - 1).join(''), set = items[NAV.length - 1];
-  return `<nav class="side" aria-label="Main"><a class="brand" href="#dash"><span class="logo">F</span>FiTrack</a>${main}<div class="sp"></div>${set}<div class="sidefoot"><span class="dot${storageOk ? '' : ' off'}"></span>${storageOk ? 'Saved on this device' : 'Not saving'}<br>Nothing leaves your browser.</div></nav>`;
+  return `<nav class="side" aria-label="Main"><a class="brand" href="#dash"><span class="logo">F</span>FinOS</a>${main}<div class="sp"></div>${set}<div class="sidefoot"><span class="dot${storageOk ? '' : ' off'}"></span>${storageOk ? 'Saved on this device' : 'Not saving'}<br>Nothing leaves your browser.</div></nav>`;
 }
 function tabbar() {
   const moreRoutes = ['more', 'income', 'savings', 'forecast', 'rules', 'settings'];
@@ -38,7 +38,7 @@ function render() {
   try { body = V(routeArg); } catch (ex) { console.error(ex); body = `<div class="banner d" role="alert"><span>${ic('alert')}<span><b>This page could not be drawn.</b> ${esc(ex.message)}. Your data is safe: export a backup from Settings if this keeps happening.</span></span><a class="btn sm" href="#dash">Go to dashboard</a></div>`; }
   const cls = animateNext ? ' page-in' : '';
   $('#app').innerHTML = route === 'welcome' ? `<main id="main" tabindex="-1" class="${cls}">${body}</main>` : `<div class="app">${sidebar()}<main id="main" tabindex="-1" class="${cls.trim()}">${banners()}${body}</main></div>${tabbar()}`;
-  document.title = (PAGE_TITLE[route] || 'FiTrack') + ' · FiTrack';
+  document.title = (PAGE_TITLE[route] || 'FinOS') + ' · FinOS';
   if (animateNext) { const m = $('#main'); if (m) m.focus({ preventScroll: true }); window.scrollTo(0, 0); } else window.scrollTo(0, y);
   animateNext = false;
   if (route === 'expenses') renderTxList();

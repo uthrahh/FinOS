@@ -1,4 +1,4 @@
-# FiTrack
+# FinOS
 
 A private, offline money planner: salary and its variables, budgets, expenses, savings, goals (a ₹2 L bag to a ₹2 Cr house) and a month-by-month forecast from your first paycheque to retirement.
 

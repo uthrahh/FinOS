@@ -1,4 +1,4 @@
-/* FiTrack engine — pure logic, no DOM. All money is INTEGER PAISE (1 rupee = 100 paise). */
+/* FinOS engine — pure logic, no DOM. All money is INTEGER PAISE (1 rupee = 100 paise). */
 (function (root) {
 'use strict';
 const E = {};

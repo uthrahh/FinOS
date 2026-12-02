@@ -1,4 +1,4 @@
-/* FiTrack — actions, forms, events, boot */
+/* FinOS — actions, forms, events, boot */
 'use strict';
 const uid = p => p + F.uid();
 function postRecurring() { const due = F.recurringDue(S, today()); if (due.length) S.txns.push(...due); return due.length; }
@@ -219,10 +219,10 @@ const ACT = {
   help: () => { helpOn = !helpOn; render(); }, hidehint: el => { S.meta.hints[el.dataset.id] = true; commit(); },
   resethints: () => { S.meta.hints = {}; commit(); toast('Tips will show again as you visit each page.'); },
   addexpense: () => txnForm('expense', null),
-  export: () => { S.meta.lastBackup = Date.now(); save(); download(`fitrack-backup-${today()}.json`, JSON.stringify(S, null, 1), 'application/json'); render(); toast('Backup downloaded. Keep it somewhere safe, like a cloud drive or an email to yourself.'); },
+  export: () => { S.meta.lastBackup = Date.now(); save(); download(`finos-backup-${today()}.json`, JSON.stringify(S, null, 1), 'application/json'); render(); toast('Backup downloaded. Keep it somewhere safe, like a cloud drive or an email to yourself.'); },
   exportcsv: () => {
     const rows = [['date', 'type', 'category_or_pot', 'note', 'paid_via', 'amount_inr']].concat(S.txns.slice().sort((a, b) => (a.date < b.date ? -1 : 1)).map(t => [t.date, t.type, t.type === 'expense' ? ((F.catById(S, t.cat) || {}).name || t.cat) : (t.bucket ? bucketName(t.bucket) : t.source), t.note, t.method, (t.amount / 100).toFixed(2)]));
-    download(`fitrack-transactions-${today()}.csv`, rows.map(r => r.map(csvCell).join(',')).join('\n'), 'text/csv');
+    download(`finos-transactions-${today()}.csv`, rows.map(r => r.map(csvCell).join(',')).join('\n'), 'text/csv');
   },
   restoresnap: el => { const s = getSnaps()[+el.dataset.id]; if (!s) return; confirmBox({ title: 'Restore snapshot?', msg: `Replace your current data with the snapshot from <b>${esc(s.day)}</b>? Your current data is snapshotted first, so this is reversible.`, ok: 'Restore', onOk: () => { forceSnap('before-restore'); S = F.normalize(JSON.parse(s.json)).state; commit(); toast('Snapshot restored'); } }); },
   reset: () => openForm({ title: 'Erase everything?', body: '<p class="neg">This permanently deletes all your data from this browser (a safety snapshot is kept for restore). Type ERASE to confirm.</p>' + tf('t', 'Type ERASE', ''), submit: 'Erase all', onSubmit: v => { if (v.t !== 'ERASE') return 'Type ERASE exactly.'; forceSnap('before-erase'); S = F.defaultState(); } }),
@@ -365,12 +365,12 @@ document.addEventListener('submit', e => {
 });
 function handleImport(inp) {
   const file = inp.files && inp.files[0]; inp.value = ''; if (!file) return;
-  if (file.size > 20 * 1024 * 1024) return toast('That file is too large to be a FiTrack backup.');
+  if (file.size > 20 * 1024 * 1024) return toast('That file is too large to be a FinOS backup.');
   const rd = new FileReader();
   rd.onerror = () => toast('Could not read the file.');
   rd.onload = () => {
     let obj; try { obj = JSON.parse(rd.result); } catch (e) { return toast('That is not a valid JSON file — nothing was changed.'); }
-    const r = F.normalize(obj); if (r.fatal) return toast('Not a FiTrack backup — nothing was changed.');
+    const r = F.normalize(obj); if (r.fatal) return toast('Not a FinOS backup — nothing was changed.');
     const s = r.state;
     confirmBox({ title: 'Import this backup?', msg: `Found <b>${s.txns.length}</b> transactions, <b>${s.goals.length}</b> goals, <b>${s.salary.versions.length}</b> salary version(s).${r.dropped.length ? `<br><span class="warn">${r.dropped.length} invalid item(s) will be skipped.</span>` : ''}<br><br>This <b>replaces</b> everything currently in the app (a snapshot of your current data is kept).`, ok: 'Replace my data', danger: true, onOk: () => { forceSnap('before-import'); S = s; incVer = null; commit(); toast('Backup imported'); } });
   };

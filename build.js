@@ -1,4 +1,4 @@
-/* FiTrack build: concatenates src/ into one offline file at dist/index.html (fonts embedded, no network). */
+/* FinOS build: concatenates src/ into one offline file at dist/index.html (fonts embedded, no network). */
 const fs = require('fs'), path = require('path');
 const r = f => fs.readFileSync(path.join(__dirname, 'src', f), 'utf8');
 const font = (file, family, range) => `@font-face{font-family:"${family}";font-style:normal;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,${fs.readFileSync(path.join(__dirname, 'src', 'fonts', file)).toString('base64')}) format("woff2");unicode-range:${range}}`;
@@ -10,13 +10,13 @@ const html = `<!doctype html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
-<meta name="description" content="FiTrack: plan your salary, budget, expenses, savings and goals, and forecast your money from your first paycheque to retirement. Private and offline.">
+<meta name="description" content="FinOS: plan your salary, budget, expenses, savings and goals, and forecast your money from your first paycheque to retirement. Private and offline.">
 <meta name="color-scheme" content="dark light">
-<title>FiTrack</title>
+<title>FinOS</title>
 <link rel="icon" href="${icon}">
 <style>${fonts}\n${r('style.css')}</style></head>
 <body><a class="skip" href="#main">Skip to content</a><div id="app"><div class="app" aria-hidden="true"><div></div><main><div class="skel" style="height:44px;width:280px"></div><div class="skel" style="height:110px;margin-top:28px"></div><div class="skel" style="height:260px;margin-top:16px"></div></main></div></div><div id="modal"></div><div id="toast" role="status" aria-live="polite"></div>
-<noscript>FiTrack needs JavaScript. Nothing leaves your device.</noscript>
+<noscript>FinOS needs JavaScript. Nothing leaves your device.</noscript>
 <script>${r('engine.js')}</script>
 <script>${r('icons.js')}\n${r('core.js')}\n${r('views.js')}\n${r('pages.js')}\n${r('actions.js')}</script>
 </body></html>`;
