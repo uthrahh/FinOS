@@ -1,0 +1,12 @@
+{
+  "name": "fitrack",
+  "version": "1.0.0",
+  "description": "Private, offline personal-finance planner: salary, budget, expenses, savings, goals and a forecast to retirement.",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "test": "node tests/engine.test.js",
+    "start": "node build.js && node serve.js"
+  },
+  "license": "UNLICENSED"
+}
